@@ -1,0 +1,69 @@
+!DOCTYPE html>
+<html>
+<head>
+    <title>Sentiment Analysis App</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 40px;
+            background-color: #f4f4f4;
+        }
+        textarea {
+            width: 60%;
+            height: 100px;
+            padding: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .history {
+            margin-top: 30px;
+            width: 60%;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: left;
+        }
+        .history-item {
+            background: white;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Sentiment Analysis Web App</h1>
+
+    <form method="POST">
+        <textarea name="text" placeholder="Enter your text here..."></textarea><br>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if sentiment %}
+    <div class="result" style="color: {{ color }}">
+        <p>Sentiment: {{ sentiment }}</p>
+        <p>Polarity: {{ polarity }}</p>
+        <p>Subjectivity: {{ subjectivity }}</p>
+    </div>
+    {% endif %}
+
+    <div class="history">
+        <h3>History</h3>
+        {% for item in history %}
+        <div class="history-item">
+            <p><b>Text:</b> {{ item.text }}</p>
+            <p><b>Sentiment:</b> {{ item.sentiment }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>
